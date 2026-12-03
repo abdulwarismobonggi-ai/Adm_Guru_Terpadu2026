@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Administrasi Guru Terpadu</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #e8f5e9;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    .container { max-width: 780px; margin: 20px auto; padding: 0 14px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      display: none;
+    }
+    .card.active { display: block; }
+    .card h2 { margin-top: 0; font-size: 17px; color: var(--primary); }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 600px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+    button.submit-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    #statusBox {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+    }
+    .status-ok { background: var(--primary-light); color: var(--primary); border: 1px solid #a5d6a7; }
+    .status-err { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6cb; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Aplikasi Administrasi Guru Terpadu</h1>
+  <p>Jurnal Harian • Perangkat Ajar • Perkembangan Siswa • E-Kinerja</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="bukaTab('jurnal', this)">Jurnal Harian</button>
+    <button class="tab-btn" onclick="bukaTab('perangkat', this)">Perangkat Ajar</button>
+    <button class="tab-btn" onclick="bukaTab('perkembangan', this)">Perkembangan Siswa</button>
+    <button class="tab-btn" onclick="bukaTab('kinerja', this)">E-Kinerja & Bukti</button>
+  </div>
+
+  <!-- 1. JURNAL HARIAN -->
+  <div id="jurnal" class="card active">
+    <h2>Laporan Kerja Harian & Jurnal KBM</h2>
+    <form onsubmit="kirimData(event, 'jurnal', this)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" required />
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <input type="text" name="kelas" placeholder="Contoh: 7A" required />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Mata Pelajaran</label>
+          <input type="text" name="mapel" placeholder="Contoh: Bahasa Arab" required />
+        </div>
+        <div class="form-group">
+          <label>Materi Pokok</label>
+          <input type="text" name="materi" placeholder="Contoh: Hiwar / Mufrodat" required />
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="form-group">
+          <label>Hadir</label>
+          <input type="number" name="hadir" value="0" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Sakit</label>
+          <input type="number" name="sakit" value="0" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Izin</label>
+          <input type="number" name="izin" value="0" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Alpha</label>
+          <input type="number" name="alpha" value="0" min="0" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan KBM / Kendala</label>
+        <textarea name="catatan" placeholder="Ringkasan jalannya pembelajaran atau catatan khusus..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Simpan Jurnal Harian</button>
+    </form>
+  </div>
+
+  <!-- 2. PERANGKAT AJAR -->
+  <div id="perangkat" class="card">
+    <h2>Arsip Perangkat Pembelajaran</h2>
+    <form onsubmit="kirimData(event, 'perangkat', this)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Mata Pelajaran</label>
+          <input type="text" name="mapel" required />
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <input type="text" name="kelas" placeholder="Contoh: 7A" required />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Jenis Dokumen</label>
+          <select name="jenis">
+            <option value="Modul Ajar / RPP">Modul Ajar / RPP</option>
+            <option value="CP / TP / ATP">CP / TP / ATP</option>
+            <option value="Prota / Promes">Prota / Promes</option>
+            <option value="LKPD / Instrumen">LKPD / Instrumen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status">
+            <option value="Siap Digunakan">Siap Digunakan</option>
+            <option value="Dalam Revisi">Dalam Revisi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Judul / Topik Materi</label>
+        <input type="text" name="judul" required />
+      </div>
+      <div class="form-group">
+        <label>Link Google Drive / Dokumen</label>
+        <input type="url" name="link" placeholder="https://drive.google.com/..." />
+      </div>
+      <button type="submit" class="submit-btn">Simpan Perangkat Ajar</button>
+    </form>
+  </div>
+
+  <!-- 3. PERKEMBANGAN SISWA -->
+  <div id="perkembangan" class="card">
+    <h2>Catatan Perkembangan Siswa</h2>
+    <form onsubmit="kirimData(event, 'perkembangan', this)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" required />
+        </div>
+        <div class="form-group">
+          <label>Kelas (Ketik lalu klik Ambil Siswa)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="kelasSiswa" name="kelas" placeholder="Contoh: 7A" required />
+            <button type="button" onclick="muatSiswa()" style="padding:0 12px; border-radius:6px; border:1px solid var(--border); cursor:pointer;">Ambil</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Nama Siswa</label>
+          <select id="daftarSiswa" name="nama_siswa" required>
+            <option value="">-- Pilih atau ketik nama siswa --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Aspek Catatan</label>
+          <select name="aspek">
+            <option value="Sikap & Karakter">Sikap & Karakter</option>
+            <option value="Capaian Akademik">Capaian Akademik</option>
+            <option value="Keaktifan Kelas">Keaktifan Kelas</option>
+            <option value="Bimbingan / Kasus">Bimbingan / Kasus</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi Perkembangan</label>
+        <textarea name="catatan" required placeholder="Tuliskan observasi atau perkembangan siswa..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tindak Lanjut</label>
+        <input type="text" name="tindak_lanjut" placeholder="Contoh: Pembinaan lisan, komunikasi orang tua" />
+      </div>
+      <button type="submit" class="submit-btn">Simpan Catatan Siswa</button>
+    </form>
+  </div>
+
+  <!-- 4. E-KINERJA -->
+  <div id="kinerja" class="card">
+    <h2>Log E-Kinerja & Bukti Dukung</h2>
+    <form onsubmit="kirimData(event, 'kinerja', this)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Periode / Bulan</label>
+          <input type="text" name="periode" placeholder="Contoh: Desember 2026" required />
+        </div>
+        <div class="form-group">
+          <label>Output / Hasil</label>
+          <input type="text" name="output" placeholder="Contoh: Laporan KBM & Dokumentasi" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>RHK / Kegiatan</label>
+        <input type="text" name="rhk" required placeholder="Nama Rencana Hasil Kerja atau kegiatan" />
+      </div>
+      <div class="form-group">
+        <label>Uraian Aktivitas</label>
+        <textarea name="uraian" required placeholder="Jelaskan aktivitas yang dilakukan..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Link Bukti Dukung (Drive / Foto / Dokumen)</label>
+        <input type="url" name="link_bukti" placeholder="https://..." />
+      </div>
+      <button type="submit" class="submit-btn">Simpan Bukti Kinerja</button>
+    </form>
+  </div>
+
+  <div id="statusBox"></div>
+</div>
+
+<script>
+  // GANTI BARIS DI BAWAH INI DENGAN URL WEB APP ANDA
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9kXp7ibqZSy8jsIWTTMlUgykS-OjSSXLYa0vAhOWX_1O3j4uRPlPPv6fJaTKg6A/exec";
+
+  function bukaTab(idTab, tombol) {
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(idTab).classList.add("active");
+    tombol.classList.add("active");
+    tampilStatus("", "");
+  }
+
+  function tampilStatus(pesan, jenis) {
+    const box = document.getElementById("statusBox");
+    if (!pesan) {
+      box.style.display = "none";
+      return;
+    }
+    box.textContent = pesan;
+    box.className = jenis === "ok" ? "status-ok" : "status-err";
+    box.style.display = "block";
+  }
+
+  async function muatSiswa() {
+    const kelas = document.getElementById("kelasSiswa").value.trim();
+    const select = document.getElementById("daftarSiswa");
+    select.innerHTML = '<option value="">Memuat daftar siswa...</option>';
+    try {
+      const res = await fetch(`${WEB_APP_URL}?action=getSiswa&kelas=${encodeURIComponent(kelas)}`);
+      const json = await res.json();
+      select.innerHTML = '<option value="">-- Pilih Siswa --</option>';
+      (json.data || []).forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.nama;
+        opt.textContent = `${s.nama} (${s.kelas})`;
+        select.appendChild(opt);
+      });
+      if (!json.data || json.data.length === 0) {
+        select.innerHTML = '<option value="">Data siswa di Master_Siswa belum ada untuk kelas ini</option>';
+      }
+    } catch (err) {
+      select.innerHTML = '<option value="">Gagal mengambil data siswa</option>';
+      tampilStatus("Gagal mengambil data siswa: " + err.message, "err");
+    }
+  }
+
+  async function kirimData(event, tipe, form) {
+    event.preventDefault();
+    const btn = form.querySelector(".submit-btn");
+    btn.disabled = true;
+    tampilStatus("Menyimpan data ke Google Sheets...", "ok");
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.tipe = tipe;
+
+    try {
+      await fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      form.reset();
+      tampilStatus("Data berhasil dikirim! Silakan cek tab terkait di Google Sheets.", "ok");
+    } catch (err) {
+      tampilStatus("Terjadi kesalahan saat mengirim: " + err.message, "err");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
