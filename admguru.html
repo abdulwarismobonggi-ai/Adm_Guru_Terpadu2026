@@ -13,6 +13,8 @@ h1 { font-size: 20px; color: #1b5e20; margin-top: 0; }
 .qr-box img { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; background: #fff; }
 .link-box { margin-top: 15px; padding: 10px; background: #f0fdf4; border: 1px solid #1b5e20; border-radius: 8px; word-break: break-all; }
 .link-box a { color: #1b5e20; font-weight: bold; text-decoration: none; }
+.tombol-masuk { display: inline-block; margin-top: 15px; padding: 12px 30px; background: #1b5e20; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; }
+.tombol-masuk:hover { background: #145218; }
 </style>
 </head>
 <body>
@@ -25,12 +27,13 @@ h1 { font-size: 20px; color: #1b5e20; margin-top: 0; }
 </p>
 <div class="qr-box">
 <img id="qr-image" alt="Kode QR Aplikasi" width="200" height="200" />
-<div style="font-size:12px; color:#4b5563; margin-top:6px;">Kode QR Tautan Aplikasi</div>
+<div style="font-size:12px; color:#4b5563; margin-top:6px;">Scan untuk akses aplikasi</div>
 </div>
+<a href="index.html" class="tombol-masuk">🚀 Masuk Aplikasi</a>
 <div class="link-box">
 📱 <strong>Link Aplikasi:</strong><br />
-<a href="https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/admguru.html" target="_blank">
-https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/admguru.html
+<a href="https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/index.html" target="_blank">
+https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/index.html
 </a>
 </div>
 <p class="catatan" style="font-size:13px; color:#6b7280;">
@@ -38,7 +41,7 @@ Dikembangkan secara bertahap sebagai sarana pendukung administrasi pembelajaran 
 </p>
 </div>
 <script>
-var url = "https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/admguru.html";
+var url = "https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/index.html";
 var img = document.getElementById("qr-image");
 img.onerror = function() {
     img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(url);
