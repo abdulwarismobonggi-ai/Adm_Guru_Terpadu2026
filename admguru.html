@@ -1,64 +1,44 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Identitas Pengembang - Administrasi Guru Terpadu</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6f4;
-      margin: 0;
-      padding: 24px;
-      color: #1f2937;
-    }
-    .kartu {
-      max-width: 560px;
-      margin: 24px auto;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-    }
-    h1 {
-      font-size: 20px;
-      color: #1b5e20;
-      margin-top: 0;
-    }
-    .qr-box {
-      margin: 20px auto;
-    }
-    .qr-box img {
-      width: 160px;
-      height: 160px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px;
-      background: #fff;
-    }
-    .catatan {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #374151;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Identitas Pengembang - Administrasi Guru Terpadu</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 24px; color: #1f2937; }
+.kartu { max-width: 560px; margin: 24px auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; text-align: center; }
+h1 { font-size: 20px; color: #1b5e20; margin-top: 0; }
+.catatan { font-size: 14px; line-height: 1.6; color: #374151; }
+.qr-box { margin: 20px auto; }
+.qr-box canvas { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; background: #fff; }
+</style>
 </head>
 <body>
-  <div class="kartu">
-    <h1>Aplikasi Administrasi Guru Terpadu</h1>
-    <p class="catatan">
-      <strong>Unit Kerja:</strong> MTs Negeri 3 Kab. Gorontalo<br />
-      <strong>Pengembang:</strong> Abdul Waris Mobonggi (<strong>A. Waris M⁷⁶</strong>)<br />
-      <strong>Fitur:</strong> Jurnal Harian, Perangkat Ajar, Perkembangan Siswa, E-Kinerja &amp; Bukti, serta Supervisi Kelas
-    </p>
-    <div class="qr-box">
-      <img src="https://api.qrserver.com/v1/creat-qr-code/?size=200x200&data=https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/admguru.html" alt="Kode QR Aplikasi" />
-      <div style="font-size:12px; color:#4b5563; margin-top:6px;">Kode QR Tautan Aplikasi</div>
-    </div>
-    <p class="catatan" style="font-size:13px; color:#6b7280;">
-      Dikembangkan secara bertahap sebagai sarana pendukung administrasi pembelajaran dan supervisi madrasah.
-    </p>
-  </div>
+<div class="kartu">
+<h1>Aplikasi Administrasi Guru Terpadu</h1>
+<p class="catatan">
+<strong>Unit Kerja:</strong> MTs Negeri 3 Kab. Gorontalo<br />
+<strong>Pengembang:</strong> Abdul Waris Mobonggi (<strong>A. Waris M⁷⁶</strong>)<br />
+<strong>Fitur:</strong> Jurnal Harian, Perangkat Ajar, Perkembangan Siswa, E-Kinerja &amp; Bukti, serta Supervisi Kelas
+</p>
+<div class="qr-box">
+<canvas id="qr-canvas" width="200" height="200"></canvas>
+<div style="font-size:12px; color:#4b5563; margin-top:6px;">Kode QR Tautan Aplikasi</div>
+</div>
+<p class="catatan" style="font-size:13px; color:#6b7280;">
+Dikembangkan secara bertahap sebagai sarana pendukung administrasi pembelajaran dan supervisi madrasah.
+</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+new QRCode(document.getElementById("qr-canvas"), {
+text: "https://abdulwarismobonggi-ai.github.io/Adm_Guru_Terpadu2026/admguru.html",
+width: 200,
+height: 200,
+colorDark: "#000000",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.H
+});
+</script>
 </body>
 </html>
